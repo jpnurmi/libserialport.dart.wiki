@@ -8,6 +8,19 @@
 - Finally, [bundle the pre-built native library](https://developer.android.com/studio/projects/gradle-external-native-builds#jniLibs)
   - In other words, copy `.libs/libserialport.so` to `<app>/android/app/src/main/jniLibs/<abi>`
 
+Depending on which ABIs you want to support, the final structure should be something like this:
+```
+<app>/android/app/src/main/jniLibs/
+├── arm64-v8a
+│   └── libserialport.so
+├── armeabi-v7a
+│   └── libserialport.so
+├── x86
+│   └── libserialport.so
+└── x86_64
+    └── libserialport.so
+```
+
 ## Examples
 
 - [[armv7a-linux-androideabi]]
