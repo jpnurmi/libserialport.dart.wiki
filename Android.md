@@ -1,5 +1,3 @@
-# Building libserialport for Android
-
 ## Overview
 
 - Download and install the [Android NDK](https://developer.android.com/ndk)
