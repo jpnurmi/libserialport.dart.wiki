@@ -402,8 +402,8 @@ make  all-am
   CC       linux.lo
   CC       linux_termios.lo
   CCLD     libserialport.la
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ls -la .libs/libserialport.so 
--rwxr-xr-x 1 jpnurmi jpnurmi 63264 Sep  6 18:09 .libs/libserialport.so
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ls -lah .libs/libserialport.so 
+-rwxr-xr-x 1 jpnurmi jpnurmi 62K Sep  6 18:09 .libs/libserialport.so
 jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ file .libs/libserialport.so 
 .libs/libserialport.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, not stripped
 ```
