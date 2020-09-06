@@ -1,6 +1,2 @@
 * [[Home]]
 * [[Android]]
-  * [[armeabi-v7a|armv7a-linux-androideabi]]
-  * [[arm64-v8a (aarch64)|aarch64-linux-android]]
-  * [[x86_64|x86_64-linux-android]]
-  * [[x86|i686-linux-android]]
