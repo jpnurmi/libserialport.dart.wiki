@@ -10,30 +10,19 @@
 
 ## Examples
 
-### armv7a
+### armeabi-v7a
 ```
-jpnurmi@jp-xps-15-7590:~/Temp$ export NDK=~/Android/ndk
-jpnurmi@jp-xps-15-7590:~/Temp$ export TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64
-jpnurmi@jp-xps-15-7590:~/Temp$ export TARGET=arm-linux-androideabi
-jpnurmi@jp-xps-15-7590:~/Temp$ export AR=$TOOLCHAIN/bin/$TARGET-ar
-jpnurmi@jp-xps-15-7590:~/Temp$ export AS=$TOOLCHAIN/bin/$TARGET-as
-jpnurmi@jp-xps-15-7590:~/Temp$ export LD=$TOOLCHAIN/bin/$TARGET-ld
-jpnurmi@jp-xps-15-7590:~/Temp$ export RANLIB=$TOOLCHAIN/bin/$TARGET-ranlib
-jpnurmi@jp-xps-15-7590:~/Temp$ export STRIP=$TOOLCHAIN/bin/$TARGET-strip
-jpnurmi@jp-xps-15-7590:~/Temp$ export API=21
-jpnurmi@jp-xps-15-7590:~/Temp$ export TARGET=armv7a-linux-androideabi
-jpnurmi@jp-xps-15-7590:~/Temp$ export CC=$TOOLCHAIN/bin/$TARGET$API-clang
-jpnurmi@jp-xps-15-7590:~/Temp$ export CXX=$TOOLCHAIN/bin/$TARGET$API-clang++
-jpnurmi@jp-xps-15-7590:~/Temp$ git clone git@github.com:sigrokproject/libserialport.git
-Cloning into 'libserialport'...
-remote: Enumerating objects: 317, done.
-remote: Counting objects: 100% (317/317), done.
-remote: Compressing objects: 100% (136/136), done.
-remote: Total 1437 (delta 204), reused 287 (delta 178), pack-reused 1120
-Receiving objects: 100% (1437/1437), 423.31 KiB | 1.52 MiB/s, done.
-Resolving deltas: 100% (963/963), done.
-jpnurmi@jp-xps-15-7590:~/Temp$ cd libserialport
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ./autogen.sh
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export TARGET=arm-linux-androideabi
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export AR=$TOOLCHAIN/bin/$TARGET-ar
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export AS=$TOOLCHAIN/bin/$TARGET-as
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export LD=$TOOLCHAIN/bin/$TARGET-ld
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export RANLIB=$TOOLCHAIN/bin/$TARGET-ranlib
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export STRIP=$TOOLCHAIN/bin/$TARGET-strip
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export API=21
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export TARGET=armv7a-linux-androideabi
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export CC=$TOOLCHAIN/bin/$TARGET$API-clang
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ export CXX=$TOOLCHAIN/bin/$TARGET$API-clang++
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ./autogen.sh 
 autoreconf: Entering directory `.'
 autoreconf: configure.ac: not using Gettext
 autoreconf: running: aclocal --force -I autostuff
@@ -60,7 +49,7 @@ Makefile.am: installing './INSTALL'
 Makefile.am: installing 'autostuff/depcomp'
 parallel-tests: installing 'autostuff/test-driver'
 autoreconf: Leaving directory `.'
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ./configure --host $TARGET
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ./configure --host $TARGET CFLAGS=-O2
 checking for a BSD-compatible install... /usr/bin/install -c
 checking whether build environment is sane... yes
 checking for armv7a-linux-androideabi-strip... /home/jpnurmi/Android/ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/arm-linux-androideabi-strip
@@ -192,7 +181,7 @@ libserialport configuration summary:
 Compile configuration:
  - C compiler...................... /home/jpnurmi/Android/ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang
  - C compiler version.............. Android (6454773 based on r365631c2) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 98c855489587874b2a325e7a516b99d838599c6f) (based on LLVM 9.0.8svn)
- - C compiler flags................ -g -O2
+ - C compiler flags................ -O2
  - Linker flags.................... 
 
 jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ make
@@ -202,21 +191,10 @@ make  all-am
   CC       linux.lo
   CC       linux_termios.lo
   CCLD     libserialport.la
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ls -la .libs/
-total 484
-drwxr-xr-x 2 jpnurmi jpnurmi   4096 Sep  6 17:41 .
-drwxr-xr-x 8 jpnurmi jpnurmi   4096 Sep  6 17:41 ..
--rw-r--r-- 1 jpnurmi jpnurmi 171654 Sep  6 17:41 libserialport.a
-lrwxrwxrwx 1 jpnurmi jpnurmi     19 Sep  6 17:41 libserialport.la -> ../libserialport.la
--rw-r--r-- 1 jpnurmi jpnurmi    930 Sep  6 17:41 libserialport.lai
--rwxr-xr-x 1 jpnurmi jpnurmi 135596 Sep  6 17:41 libserialport.so
--rw-r--r-- 1 jpnurmi jpnurmi  19244 Sep  6 17:41 linux.o
--rw-r--r-- 1 jpnurmi jpnurmi   6052 Sep  6 17:41 linux_termios.o
--rw-r--r-- 1 jpnurmi jpnurmi 127404 Sep  6 17:41 serialport.o
--rw-r--r-- 1 jpnurmi jpnurmi   9736 Sep  6 17:41 timing.o
-
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ mkdir ../flutter_serial_port/android/app/src/main/jniLibs/armeabi-v7a/
-jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ cp .libs/libserialport.so ../flutter_serial_port/android/app/src/main/jniLibs/armeabi-v7a
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ ls -lah .libs/libserialport.so
+-rwxr-xr-x 1 jpnurmi jpnurmi 68K Sep  6 18:16 .libs/libserialport.so
+jpnurmi@jp-xps-15-7590:~/Temp/libserialport (master)$ file .libs/libserialport.so
+.libs/libserialport.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, not stripped
 ```
 
 ### arm64-v8a (aarch64)
