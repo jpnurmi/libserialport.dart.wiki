@@ -19,8 +19,11 @@ Depending on which ABIs you want to support, the final structure should be somet
     └── libserialport.so
 ```
 
-## Examples
+## Download
 
+Pre-built libraries: [libserialport-android.zip](https://github.com/jpnurmi/dart_serial_port/wiki/libserialport-android.zip)
+
+#### Build Logs:
 - [[armv7a-linux-androideabi]]
 - [[aarch64-linux-android]]
 - [[x86_64-linux-android]]
